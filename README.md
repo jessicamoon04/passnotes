@@ -1,5 +1,7 @@
 # PassNotes (working name)
 
+**Open the app: https://jessicamoon04.github.io/passnotes/**
+
 Missed class? Get the notes from a classmate's screen. PassNotes sends study packs between phones as a moving series of QR codes, using no mobile data.
 
 ## What works
