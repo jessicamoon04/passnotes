@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PassNotes transfer test</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/transfer-test.css">
+</head>
+<body>
+<header><a href="./">‹ Back to PassNotes</a><h1>PassNotes <span>transfer test</span></h1>
+<nav aria-label="Screens"><button data-tab="send">Send</button><button data-tab="receive">Receive</button><button data-tab="results">Results</button></nav></header>
+<main>
+<section id="send" hidden>
+  <div id="send-setup">
+    <label>Test pack <select id="pack"><option value="class">One class of typed notes</option><option value="heavy">Heavy pack, about 10 KB packed</option></select></label>
+    <label>Notes to send <textarea id="notes" rows="8"></textarea></label>
+    <div class="row">
+      <label>Bytes per code <select id="bytes"><option>150</option><option>250</option><option selected>400</option><option>600</option><option>900</option></select></label>
+      <label>Codes per second <select id="fps"><option>4</option><option>6</option><option selected>8</option><option>10</option><option>15</option></select></label>
+    </div>
+    <p id="estimate" class="hint"></p>
+    <button id="send-start" class="primary">Show the codes</button>
+  </div>
+  <div id="send-live" hidden>
+    <canvas id="code" aria-label="Moving QR code"></canvas>
+    <p id="send-status" class="hint"></p>
+    <button id="send-stop" class="primary">Stop</button>
+  </div>
+</section>
+<section id="receive" hidden>
+  <div class="row">
+    <label>Sending phone <select id="sender"></select></label>
+    <label>This phone <select id="receiver"></select></label>
+    <label>Conditions <select id="conditions"><option>Normal</option><option>Bright light</option><option>Dim screen</option></select></label>
+  </div>
+  <div id="viewer" hidden><video id="video" playsinline muted></video></div>
+  <progress id="progress" max="1" value="0" aria-label="Transfer progress"></progress>
+  <p id="receive-status" role="status">Start the codes on the other phone first, then start the camera here.</p>
+  <button id="receive-start" class="primary">Start camera</button>
+  <button id="receive-fail" hidden>Give up and log a failed try</button>
+  <details id="received" hidden><summary>Read the notes that arrived</summary><pre id="received-text"></pre></details>
+</section>
+<section id="results" hidden>
+  <p class="hint">Target: intact in under 15 seconds, in at least 9 of 10 tries. Results stay on the phone that received them.</p>
+  <div id="summary"></div>
+  <button id="copy" class="primary">Copy results as CSV</button>
+  <button id="clear">Clear results</button>
+  <p id="results-status" role="status"></p>
+  <textarea id="csv" rows="6" readonly hidden aria-label="Results as CSV"></textarea>
+</section>
+</main>
+<script type="module" src="/src/transfer-test.ts"></script>
+</body>
+</html>
