@@ -22,7 +22,7 @@ try {
   one.on('dialog', (d) => d.accept());
   watch(one, url, problems);
   await one.goto(url);
-  await one.getByText('Works without internet').waitFor();
+  await one.getByText('Ready to use without internet').waitFor();
   await shot(one, 'library-empty');
   await link(one, 'Write notes');
   await one.getByLabel('Title').fill('Cell respiration');
@@ -61,7 +61,7 @@ try {
   const two = await (await b.newContext(phone)).newPage();
   watch(two, url, problems);
   await two.goto(url);
-  await two.getByText('Works without internet').waitFor();
+  await two.getByText('Ready to use without internet').waitFor();
   const closed = new Promise((r) => again.httpServer.close(r)); again.httpServer.closeAllConnections?.(); await closed;
   await two.reload();
   const receive = async () => { await link(two, 'Receive notes'); await button(two, 'Start camera'); await two.getByText('Arrived intact').waitFor({ timeout: 40000 }); };

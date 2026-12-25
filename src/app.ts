@@ -61,11 +61,17 @@ function showLibrary(packs: Pack[]) {
           h('strong', null, titleOf(p)),
           h('span', { className: 'meta' }, readyCards(p).length ? plural(readyCards(p).length, 'flashcard') : 'No flashcards yet')))))
       : h('p', { className: 'empty' }, 'Nothing here yet. Write up a class, or receive notes from a classmate’s screen. No data needed.'),
-    h('p', { className: 'offline', id: 'offline' }, offlineText()));
+    offlineNote());
+}
+function offlineNote() {
+  const note = h('p', { className: 'offline', id: 'offline' }, offlineText());
+  note.setAttribute('role', 'status');
+  return note;
 }
 function offlineText() {
-  return offline === 'ready' ? 'Saved on this phone. Works without internet.'
-    : offline === 'unavailable' ? 'Your notes are saved, but this address can’t open without a connection.' : '';
+  return offline === 'ready' ? '✓ Ready to use without internet.'
+    : offline === 'unavailable' ? 'Not ready for offline use. Connect to the internet and open this page again.'
+    : 'Getting ready for offline use. Stay connected…';
 }
 
 function showPack(pack: Pack) {
